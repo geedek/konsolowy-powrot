@@ -320,3 +320,97 @@ addEventListener('DOMContentLoaded', () => {
     if (del) deletePost(+del.dataset.del);
   });
 });
+
+/* ============================================================
+   Edycja strony „O mnie" (bloki — jak wpisy)
+   ============================================================ */
+(function () {
+  const PAGE_FILE = 'o-mnie.html';
+  let pageBlocks = [], pageHtml = '', pageTitle = '', pageLead = '';
+
+  function parsePage(html) {
+    const t = html.match(/<h1>([\s\S]*?)<\/h1>/);
+    const l = html.match(/<p class="lead">([\s\S]*?)<\/p>/);
+    const b = html.match(/<div class="homewrap">([\s\S]*?)\n<\/div>\s*\n<footer/);
+    return { title: t ? t[1] : '', lead: l ? l[1] : '', body: b ? b[1] : '' };
+  }
+
+  function drawPage() {
+    KPBlocks.renderUI(document.getElementById('page-blocks'), pageBlocks, () => {});
+  }
+
+  async function openPage() {
+    const noteEl = document.getElementById('page-note');
+    try {
+      pageHtml = await loadArticle(PAGE_FILE);
+      const p = parsePage(pageHtml);
+      pageTitle = p.title; pageLead = p.lead;
+      pageBlocks = KPBlocks.parseBody(p.body).blocks;
+
+      document.getElementById('p-title').value = pageTitle;
+      document.getElementById('p-lead').value = pageLead;
+      document.getElementById('page-card').style.display = 'block';
+      drawPage();
+      document.getElementById('page-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      note(noteEl, 'Wczytano stronę', 'ok');
+    } catch (e) { note(noteEl, e.message, 'err'); }
+  }
+
+  function pageBodyHtml() { return KPBlocks.renderBody(pageBlocks); }
+
+  async function savePage() {
+    const noteEl = document.getElementById('page-note');
+    let html = pageHtml;
+    html = html.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + document.getElementById('p-title').value + '</h1>');
+    html = html.replace(/<p class="lead">[\s\S]*?<\/p>/, '<p class="lead">' + document.getElementById('p-lead').value + '</p>');
+    html = html.replace(/(<div class="homewrap">)[\s\S]*?(\n<\/div>\s*\n<footer)/, '$1\n\n' + pageBodyHtml() + '\n$2');
+
+    if (!state.cfg.token) {
+      download(PAGE_FILE, html);
+      return note(noteEl, 'Pobrano o-mnie.html — wgraj go do repo (nadpisz)', 'ok');
+    }
+    try {
+      note(noteEl, 'Zapisuję...');
+      let sha; try { sha = (await ghGet(PAGE_FILE)).sha; } catch (e) {}
+      await ghPut(PAGE_FILE, html, sha, 'Edytor: strona O mnie');
+      pageHtml = html;
+      note(noteEl, 'Zapisano — strona zaktualizuje się za ~1 min', 'ok');
+    } catch (e) { note(noteEl, e.message, 'err'); }
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('btn-edit-omnie');
+    if (!btn) return;
+    btn.onclick = openPage;
+
+    document.querySelectorAll('[data-padd]').forEach(b => {
+      b.onclick = () => {
+        const t = b.dataset.padd;
+        const blk = { type: t };
+        if (t === 'section') {
+          const last = pageBlocks.filter(x => x.type === 'section').pop();
+          const n = last ? (parseInt(last.num || '0', 10) || 0) + 1 : 1;
+          blk.num = String(n).padStart(2, '0'); blk.title = 'Nowa sekcja';
+        }
+        if (t === 'p' || t === 'note' || t === 'warn') blk.text = '';
+        if (t === 'ul') blk.items = [];
+        pageBlocks.push(blk);
+        drawPage();
+      };
+    });
+
+    document.getElementById('pb-preview').onclick = () => {
+      const box = document.getElementById('page-preview');
+      if (box.style.display === 'none') {
+        box.innerHTML = '<h1>' + document.getElementById('p-title').value + '</h1>'
+          + '<p class="lead">' + document.getElementById('p-lead').value + '</p>' + pageBodyHtml();
+        box.style.display = 'block';
+      } else box.style.display = 'none';
+    };
+    document.getElementById('pb-save').onclick = savePage;
+    document.getElementById('pb-cancel').onclick = () => {
+      document.getElementById('page-card').style.display = 'none';
+      document.getElementById('page-preview').style.display = 'none';
+    };
+  });
+})();
