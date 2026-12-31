@@ -72,6 +72,44 @@
     <div id="posts-list" class="adm-list"></div>
   </section>
 
+
+  <!-- STRONY -->
+  <section class="adm-card">
+    <h2>3. Strony</h2>
+    <div class="adm-row">
+      <button class="btn" id="btn-edit-omnie">Edytuj stronę „O mnie"</button>
+      <span class="adm-note" id="page-note"></span>
+    </div>
+  </section>
+
+  <section class="adm-card" id="page-card" style="display:none">
+    <h2>Strona: O mnie</h2>
+
+    <label>Tytuł (duży napis)
+      <input id="p-title">
+    </label>
+    <label>Podtytuł (lead)
+      <textarea id="p-lead" rows="2"></textarea>
+    </label>
+
+    <div class="adm-row">
+      <button type="button" class="btn ghost" data-padd="section">+ Nagłówek sekcji</button>
+      <button type="button" class="btn ghost" data-padd="p">+ Akapit</button>
+      <button type="button" class="btn ghost" data-padd="ul">+ Lista</button>
+      <button type="button" class="btn ghost" data-padd="note">+ Wskazówka</button>
+      <button type="button" class="btn ghost" data-padd="warn">+ Ostrzeżenie</button>
+    </div>
+
+    <div id="page-blocks" class="blk-list"></div>
+
+    <div class="adm-row">
+      <button class="btn ghost" id="pb-preview">Podgląd</button>
+      <button class="btn" id="pb-save">Zapisz stronę</button>
+      <button class="btn ghost" id="pb-cancel">Zamknij</button>
+    </div>
+    <div id="page-preview" class="adm-preview" style="display:none"></div>
+  </section>
+
   <!-- EDYTOR -->
   <section class="adm-card" id="editor-card" style="display:none">
     <h2 id="editor-title">Edytuj wpis</h2>
