@@ -33,17 +33,29 @@ const headers = () => {
 };
 
 async function ghGet(path) {
-  const r = await fetch(`https://api.github.com/repos/${state.cfg.repo}/contents/${path}?ref=main`, { headers: headers() });
+  // no-store + znacznik czasu: bez tego przeglądarka potrafi podać nieaktualny sha (błąd 409 przy zapisie)
+  const r = await fetch(`https://api.github.com/repos/${state.cfg.repo}/contents/${path}?ref=main&t=${Date.now()}`,
+    { headers: headers(), cache: 'no-store' });
   if (!r.ok) throw new Error(`ODCZYT ${path}: HTTP ${r.status}`);
   const j = await r.json();
   return { text: dec(j.content), sha: j.sha };
 }
 async function ghPut(path, text, sha, msg) {
-  const body = { message: msg, content: enc(text), branch: 'main' };
-  if (sha) body.sha = sha;
-  const r = await fetch(`https://api.github.com/repos/${state.cfg.repo}/contents/${path}`, {
-    method: 'PUT', headers: { ...headers(), 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-  });
+  const doPut = (s) => {
+    const body = { message: msg, content: enc(text), branch: 'main' };
+    if (s) body.sha = s;
+    return fetch(`https://api.github.com/repos/${state.cfg.repo}/contents/${path}`, {
+      method: 'PUT', headers: { ...headers(), 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+  };
+  let r = await doPut(sha);
+  if (r.status === 409) {
+    // plik zmienił się w międzyczasie → pobierz świeży sha i spróbuj jeszcze raz
+    try {
+      const fresh = (await ghGet(path)).sha;
+      r = await doPut(fresh);
+    } catch (e) {}
+  }
   if (!r.ok) throw new Error(`ZAPIS ${path}: HTTP ${r.status} — ${(await r.text()).slice(0, 140)}`);
   return r.json();
 }
