@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360 Bones — Xbox 360 na Retroid Pocket 6 w praktyce | Konsolowy powrót</title>
+<meta name="description" content="Nowy emulator Xbox 360 na Androida — 360 Bones — test na Retroid Pocket 6: Forza Horizon 60 fps, Skate 3 60 fps, GTA IV z frame generation. Co działa, co nie.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">news · 360 Bones</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="../index.html">Start</a>
+    <a href="../index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="../index.html#posts-grid" data-type="test">Testy</a>
+    <a href="../index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="../o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Spis treści</h4>
+    <a href="#s01"><b>01</b> Film źródłowy</a>
+    <a href="#s02"><b>02</b> Co to jest</a>
+    <a href="#s03"><b>03</b> Konfiguracja</a>
+    <a href="#s04"><b>04</b> Wyniki w grach</a>
+    <a href="#s05"><b>05</b> Frame generation</a>
+    <a href="#s06"><b>06</b> Temperatury</a>
+    <a href="#s07"><b>07</b> Podsumowanie</a>
+  </nav>
+
+  <main>
+    <a class="backlink" href="../index.html">← wróć do strony głównej</a>
+
+    <header class="arthead">
+      <div class="kicker">news</div>
+      <h1>360 Bones — Xbox 360 na Retroid Pocket 6 w praktyce</h1>
+      <p class="lead">Nowy emulator Xboxa 360 okazał się jednym z najprzyjemniejszych zaskoczeń końca roku. Na Retroid Pocket 6 działa od razu po instalacji — bez kombinowania.</p>
+    </header>
+
+    <section class="step" id="s01">
+      <div class="step-head"><span class="step-no">01</span><h2>Film źródłowy</h2></div>
+      <p>Test, na którym oparty jest ten artykuł — kanał <b>Retro Jacek</b> (29 minut, 12 gier).</p>
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/Hj10t49rY3E" title="Retroid Pocket 6 — 360 Bones" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p><a href="https://www.youtube.com/watch?v=Hj10t49rY3E" target="_blank" rel="noopener">Obejrzyj na YouTube ↗</a></p>
+    </section>
+
+    <section class="step" id="s02">
+      <div class="step-head"><span class="step-no">02</span><h2>Co to jest 360 Bones</h2></div>
+      <p><b>360 Bones</b> to emulator Xboxa 360 na Androida oparty na <b>Xenia Canary</b>, tworzony pod handheldy z Adreno (m.in. AYN Thor, Retroid Pocket 6). Autor udostępnia go na GitHubie.</p>
+      <ul>
+        <li>Wbudowany <b>Bones driver</b> (Mesa Turnip zoptymalizowany pod Adreno) — instaluje się sam</li>
+        <li>Nakładka z FPS, temperaturą, RAM i poborem mocy</li>
+        <li><b>Zapisy stanu</b> (save states) — wczytanie 2–3 s</li>
+        <li>Generowanie klatek (frame generation) 2×–4× — wymaga pliku <code>Lossless.dll</code> z własnej kopii Lossless Scaling</li>
+        <li>Ustawienia i gotowe wartości dla każdej gry</li>
+      </ul>
+    </section>
+
+    <section class="step" id="s03">
+      <div class="step-head"><span class="step-no">03</span><h2>Konfiguracja: prawie nic nie trzeba robić</h2></div>
+      <p>Autor testu <b>nie zmieniał praktycznie żadnych ustawień</b> — wszystko jest dobrze ustawione fabrycznie. Warto włączyć jedynie nakładkę informacyjną, a przy problemach z wydajnością zejść z rozdzielczością: domyślnie jest <b>720p</b>, można próbować 540p, a nawet 360p.</p>
+      <div class="note">Autor próbował trzech innych sterowników i <b>nie zauważył żadnej korzyści</b> względem wbudowanego Bones drivera 1.5. Nie ma sensu kombinować.</div>
+      <p>Na 8 GB RAM (Retroid Pocket 6) emulator działa bez problemów — w testach zużycie RAM nie przekraczało 4 GB.</p>
+    </section>
+
+    <section class="step" id="s04">
+      <div class="step-head"><span class="step-no">04</span><h2>Wyniki w grach</h2></div>
+      <table>
+        <tr><th>Gra</th><th>FPS</th><th>Uwagi</th></tr>
+        <tr><td class="sys">Dead or Alive 5</td><td class="core">60</td><td>bez zwolnień, maks. ~50 °C</td></tr>
+        <tr><td class="sys">Battlefield: Bad Company 2</td><td class="core">płynnie</td><td>bez spadków</td></tr>
+        <tr><td class="sys">Forza Horizon 2</td><td class="core">30</td><td>60–70 °C; po „medium underclock” 59–63 °C bez utraty FPS</td></tr>
+        <tr><td class="sys">Forza Horizon</td><td class="core">60</td><td>niska temperatura</td></tr>
+        <tr><td class="sys">Gears of War</td><td class="core">płynnie</td><td>bez zwolnień</td></tr>
+        <tr><td class="sys">Skate 3</td><td class="core">60</td><td>~60 °C, RAM poniżej 4 GB</td></tr>
+        <tr><td class="sys">Dante's Inferno</td><td class="core">60</td><td>najłatwiejszy do emulacji, poniżej 60 °C</td></tr>
+        <tr><td class="sys">GTA IV</td><td class="core">płynnie z frame gen ×2</td><td>bez frame gen ok. 36 FPS i „szarpie”</td></tr>
+        <tr><td class="sys">Test Drive Unlimited 2</td><td class="core">grywalne z frame gen ×2</td><td>bez frame gen — nie da się grać</td></tr>
+        <tr><td class="sys">Call of Duty: Black Ops</td><td class="core">20–23</td><td>w scenach z tłumem potrafi być niegrywalne</td></tr>
+      </table>
+      <div class="note warn">W kilku grach frame generation potrafi powodować <b>glitche graficzne</b> — dlatego autor testował większość tytułów bez niego.</div>
+    </section>
+
+    <section class="step" id="s05">
+      <div class="step-head"><span class="step-no">05</span><h2>Frame generation: gdzie pomaga</h2></div>
+      <p><b>GTA IV</b> i <b>Test Drive Unlimited 2</b> to jedyne tytuły, w których autor włączył generowanie klatek — bez tego są zbyt szarpane. W <b>Call of Duty: Black Ops</b> frame gen pomaga, ale sceny z tłumem nadal zwalniają.</p>
+      <p>Na ekranie widać dwa liczniki: po lewej FPS „prawdziwe”, po prawej — po generowaniu klatek.</p>
+    </section>
+
+    <section class="step" id="s06">
+      <div class="step-head"><span class="step-no">06</span><h2>Temperatury: Clustertune pomaga darmowo</h2></div>
+      <p>Bez kombinowania temperatury sięgają 60–70 °C. Ustawienie <b>Clustertune</b> na <b>„medium underclock”</b> zbija je do ~60 °C <b>bez utraty FPS</b> — autor poleca je jako domyślne, jeśli konsola się grzeje.</p>
+    </section>
+
+    <section class="step" id="s07">
+      <div class="step-head"><span class="step-no">07</span><h2>Podsumowanie</h2></div>
+      <p><b>360 Bones to naprawdę dobry emulator Xboxa 360</b> — bez długiego konfigurowania i z ogromnym skokiem wydajności względem poprzednich prób. Działa też na 8 GB RAM.</p>
+      <p>Zostają trzy wyjątki: <b>GTA IV</b> i <b>TDU 2</b> (potrzebują frame generation) oraz <b>CoD Black Ops</b> (potrzebuje jeszcze optymalizacji). Reszta — w tym Forza Horizon, Gears of War i Skate 3 — działa w pełnej prędkości.</p>
+      <p>Emulator znajdziesz na GitHubie: <a href="https://github.com/aedurappa/360Bones" target="_blank" rel="noopener">aedurappa/360Bones</a>.</p>
+    </section>
+
+    <section class="comments" id="komentarze">
+      <h2 class="comments-title">Komentarze</h2>
+      <div id="comments-mount"></div>
+      <p class="comments-hint" id="comments-fallback">Komentarze nie są jeszcze podpięte — instrukcja w <code>README.md</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek — 360 Bones na Retroid Pocket 6
+</footer>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/comments.js"></script>
+</body>
+</html>
