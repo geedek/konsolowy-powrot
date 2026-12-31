@@ -56,7 +56,10 @@ async function ghPut(path, text, sha, msg) {
       r = await doPut(fresh);
     } catch (e) {}
   }
-  if (!r.ok) throw new Error(`ZAPIS ${path}: HTTP ${r.status} — ${(await r.text()).slice(0, 140)}`);
+  if (!r.ok) {
+    const hint = r.status === 409 ? ' [odśwież stronę: Cmd+Shift+R — przeglądarka ma stary plik]' : '';
+    throw new Error(`ZAPIS ${path}: HTTP ${r.status}${hint} — ${(await r.text()).slice(0, 140)}`);
+  }
   return r.json();
 }
 async function ghDelete(path, sha, msg) {
