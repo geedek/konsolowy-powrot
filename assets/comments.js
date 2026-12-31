@@ -16,10 +16,10 @@
    ============================================================ */
 
 const GISCUS = {
-  repo: "",          // np. "geedek/konsolowy-powrot"
-  repoId: "",        // z giscus.app
+  repo: "geedek/konsolowy-powrot",          // np. "geedek/konsolowy-powrot"
+  repoId: "R_kgDOWpMXhA",        // z giscus.app
   category: "Komentarze",
-  categoryId: "",    // z giscus.app
+  categoryId: "DIC_kwDOWpMXhM4DO21w",    // z giscus.app
   mapping: "pathname",       // osobny wątek dla każdej podstrony
   lang: "pl",
   theme: "transparent_dark", // pasuje do ciemnego motywu strony
