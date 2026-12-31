@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroArch na Androidzie — poradnik krok po kroku | Konsolowy powrót</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">RetroArch · Android</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="../index.html">Start</a>
+    <a href="../index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="../index.html#posts-grid" data-type="test">Testy</a>
+    <a href="../index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="../o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+
+<div class="hero">
+  <div class="kicker">poradnik · krok po kroku</div>
+  <svg class="pad" viewBox="0 0 420 190" aria-hidden="true">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g fill="none" stroke="#e9eff8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- korpus -->
+    <path d="M118 62c0-18 14-30 34-30h116c20 0 34 12 34 30 0 26-8 56-16 76-7 17-16 26-30 26-13 0-20-8-28-19-6-9-11-14-20-14h-22c-9 0-14 5-20 14-8 11-15 19-28 19-14 0-23-9-30-26-8-20-16-50-16-76z"/>
+    <!-- d-pad -->
+    <g stroke="#2ee6a8">
+      <rect x="148" y="64" width="18" height="54" rx="5"/>
+      <rect x="130" y="82" width="54" height="18" rx="5"/>
+    </g>
+    <!-- srodkowe przyciski -->
+    <g stroke="#8a9ab2" stroke-width="1.8">
+      <rect x="196" y="72" width="26" height="9" rx="4.5"/>
+      <rect x="196" y="88" width="26" height="9" rx="4.5"/>
+    </g>
+    <!-- przyciski ABXY -->
+    <g stroke="#2ee6a8">
+      <circle cx="318" cy="72" r="11"/>
+      <circle cx="342" cy="96" r="11"/>
+      <circle cx="294" cy="96" r="11"/>
+      <circle cx="318" cy="120" r="11"/>
+    </g>
+    <g fill="#2ee6a8" font-family="JetBrains Mono, monospace" font-size="9" stroke="none">
+      <text x="314" y="76">Y</text><text x="338" y="100">B</text><text x="290" y="100">X</text><text x="314" y="124">A</text>
+    </g>
+    <!-- analogi -->
+    <g stroke="#ff4d8f">
+      <circle cx="222" cy="112" r="15"/><circle cx="222" cy="112" r="6" fill="#ff4d8f" stroke="none"/>
+    </g>
+  </g>
+</svg>
+  <h1>Konsolowy <em>powrót</em></h1>
+  <p class="lead"><b style="color:#fff">RetroArch na Androidzie</b> — kompletna konfiguracja: instalacja, rdzenie, kolekcja gier, sterowanie, skróty i zapisy stanu. Konfigurujesz raz i masz spokój.</p>
+  <div class="gz">Geedek <small>/ retroarch · android</small></div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Spis treści</h4>
+    <a href="#s01"><b>01</b> Co potrafi RetroArch</a>
+    <a href="#s02"><b>02</b> Co jest potrzebne</a>
+    <a href="#s03"><b>03</b> Mini-słowniczek</a>
+    <a href="#s04"><b>04</b> Skąd pobrać</a>
+    <a href="#s05"><b>05</b> Instalacja</a>
+    <a href="#s06"><b>06</b> Interfejs: ozone</a>
+    <a href="#s07"><b>07</b> Pobieranie rdzeni</a>
+    <a href="#s08"><b>08</b> Zapisywanie zmian</a>
+    <a href="#s09"><b>09</b> Kolekcja gier</a>
+    <a href="#s10"><b>10</b> Sterowanie</a>
+    <a href="#s11"><b>11</b> Skróty klawiszowe</a>
+    <a href="#s12"><b>12</b> Foldery i BIOS</a>
+    <a href="#s13"><b>13</b> Widoczność menu</a>
+    <a href="#s14"><b>14</b> Zapisy stanu</a>
+    <a href="#s15"><b>15</b> Pierwsza gra</a>
+  </nav>
+
+  <main>
+
+    <section class="step" id="s01">
+      <div class="step-head"><span class="step-no">01</span><h2>Co potrafi RetroArch</h2></div>
+      <p>RetroArch to <b>jedna nakładka</b> dla emulatorów, silników gier i multimediów. Dzięki niej odpalisz klasyczne gry na praktycznie każdym sprzęcie w wygodnym, graficznym interfejsie — a ujednolicone ustawienia sprawiają, że konfigurujesz wszystko raz i masz spokój.</p>
+    </section>
+
+    <section class="step" id="s02">
+      <div class="step-head"><span class="step-no">02</span><h2>Co jest potrzebne</h2></div>
+      <ul>
+        <li>Konsola lub urządzenie z <b>Androidem</b></li>
+        <li><b>Własne ROM-y</b> (z Twoich kardridży, płyt albo zrzutów ze sprzętu)</li>
+        <li>Przy części systemów również <b>pliki BIOS</b></li>
+      </ul>
+      <div class="note warn"><b>ROM-y i BIOS-y musisz mieć legalnie</b> — z własnych kardridży, płyt albo zrzutów ze swojego sprzętu.</div>
+    </section>
+
+    <section class="step" id="s03">
+      <div class="step-head"><span class="step-no">03</span><h2>Mini-słowniczek</h2></div>
+      <ul>
+        <li><b>Rdzeń (core)</b> — emulator konkretnego systemu, uruchamiany w środku RetroArch.</li>
+        <li><b>ROM</b> — plik z grą.</li>
+        <li><b>BIOS</b> — plik systemowy, wymagany przez część konsol.</li>
+        <li><b>Zapis gry (save)</b> — zwykły save z gry (jak na karcie pamięci).</li>
+        <li><b>Zapis stanu (save state)</b> — zrzut całej pamięci emulatora; wracasz dokładnie w ten moment.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="s04">
+      <div class="step-head"><span class="step-no">04</span><h2>Skąd pobrać</h2></div>
+      <p><b>Wersja Nightly (najbardziej polecana na Androida):</b> wejdź na <a href="https://buildbot.libretro.com/nightly/android/" target="_blank" rel="noopener"><code>buildbot.libretro.com/nightly/android/</code></a> i pobierz <code>RetroArch_aarch64.apk</code>.</p>
+      <p>Główna strona: <a href="https://www.retroarch.com/" target="_blank" rel="noopener"><code>retroarch.com</code></a> → zakładka <b>Download</b> (tam też Stable i Nightly na macOS, Windows, Linux).</p>
+      <div class="note">Alternatywa z automatycznymi aktualizacjami: dodaj adres repozytorium do <b>Obtainium</b> — RetroArch będzie aktualizował się sam.</div>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 2 · ra-04-wersje</span></div>
+        <img src="../img/ra-04-wersje.jpg" alt="Informacja o wersji stabilnej (1.22.2) i wybór między Nightly a Stable" loading="lazy">
+        <figcaption>Informacja o wersji stabilnej (1.22.2) i wybór między Nightly a Stable</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s05">
+      <div class="step-head"><span class="step-no">05</span><h2>Instalacja</h2></div>
+      <ol>
+        <li>Klikamy <b>Otwórz</b> i potwierdzamy <b>OK</b></li>
+        <li>Zezwalamy na <b>zarządzanie plikami</b></li>
+        <li>Standardowy widok na menu i opcje</li>
+      </ol>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 3 · ra-05-instalacja</span></div>
+        <img src="../img/ra-05-instalacja.jpg" alt="„Zainstalowano aplikację” — wybieramy Otwórz" loading="lazy">
+        <figcaption>„Zainstalowano aplikację” — wybieramy Otwórz</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 4 · ra-05-uprawnienia</span></div>
+        <img src="../img/ra-05-uprawnienia.jpg" alt="RetroArch prosi o dostęp do wszystkich plików" loading="lazy">
+        <figcaption>RetroArch prosi o dostęp do wszystkich plików</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 5 · ra-05-zgoda</span></div>
+        <img src="../img/ra-05-zgoda.jpg" alt="Włączamy „Zezwól na zarządzanie wszystkimi plikami”" loading="lazy">
+        <figcaption>Włączamy „Zezwól na zarządzanie wszystkimi plikami”</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s06">
+      <div class="step-head"><span class="step-no">06</span><h2>Interfejs: ozone</h2></div>
+      <p>Zmieniamy interfejs na czytelniejszy: <b>Ustawienia → Interfejs użytkownika</b>, zjeżdżamy na sam dół do <b>Menu</b> i wybieramy <b>ozone</b>.</p>
+      <p>Restartujemy aplikację (Otwórz aplikacje → wyłącz RetroArch → włącz ponownie).</p>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 6 · ra-06-menu</span></div>
+        <img src="../img/ra-06-menu.jpg" alt="Menu główne — jeszcze w domyślnym interfejsie" loading="lazy">
+        <figcaption>Menu główne — jeszcze w domyślnym interfejsie</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 7 · ra-06-ustawienia</span></div>
+        <img src="../img/ra-06-ustawienia.jpg" alt="Ustawienia → Interfejs użytkownika" loading="lazy">
+        <figcaption>Ustawienia → Interfejs użytkownika</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 8 · ra-06-ozone</span></div>
+        <img src="../img/ra-06-ozone.jpg" alt="Menu → ozone (zmiana wymaga restartu aplikacji)" loading="lazy">
+        <figcaption>Menu → ozone (zmiana wymaga restartu aplikacji)</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s07">
+      <div class="step-head"><span class="step-no">07</span><h2>Pobieranie rdzeni</h2></div>
+      <p><b>Menu główne → Aktualizator online → Pobieranie rdzenia</b> i wybieramy:</p>
+      <table>
+        <tr><th>System</th><th>Rdzeń</th></tr>
+        <tr><td class="sys">Arcade (bijatyki, beat'em upy) &amp; Neo Geo</td><td class="core">FinalBurn Neo</td></tr>
+        <tr><td class="sys">Arcade (klasyki)</td><td class="core">MAME 2003-Plus</td></tr>
+        <tr><td class="sys">Commodore Amiga</td><td class="core">PUAE</td></tr>
+        <tr><td class="sys">DOS</td><td class="core">DOSBox-Pure</td></tr>
+        <tr><td class="sys">NES</td><td class="core">Nestopia</td></tr>
+        <tr><td class="sys">SNES</td><td class="core">Snes9x</td></tr>
+        <tr><td class="sys">GB / GBC</td><td class="core">Gambatte</td></tr>
+        <tr><td class="sys">GBA</td><td class="core">mGBA</td></tr>
+        <tr><td class="sys">Virtual Boy</td><td class="core">Beetle VB</td></tr>
+        <tr><td class="sys">PC Engine / TurboGrafx-16 / CD</td><td class="core">Beetle PCE</td></tr>
+        <tr><td class="sys">Sega Master System / Genesis / CD</td><td class="core">Genesis Plus GX</td></tr>
+        <tr><td class="sys">Sega 32X</td><td class="core">PicoDrive</td></tr>
+        <tr><td class="sys">Nintendo 64</td><td class="core">Mupen64Plus-Next GLES3</td></tr>
+        <tr><td class="sys">PlayStation (PS1)</td><td class="core">SwanStation</td></tr>
+        <tr><td class="sys">Sega Saturn</td><td class="core">Beetle Saturn</td></tr>
+        <tr><td class="sys">Sega Dreamcast</td><td class="core">Flycast</td></tr>
+      </table>
+      <p>Cofamy się o jedno okno i <b>aktualizujemy zainstalowane rdzenie</b> (zjeżdżamy na sam dół, aktualizujemy po kolei wszystko).</p>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 10 · ra-07-aktualizator</span></div>
+        <img src="../img/ra-07-aktualizator.jpg" alt="Menu główne → Aktualizator online" loading="lazy">
+        <figcaption>Menu główne → Aktualizator online</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 9 · ra-07-pobrane</span></div>
+        <img src="../img/ra-07-pobrane.jpg" alt="Pobieranie rdzenia — tych ja zazwyczaj używam" loading="lazy">
+        <figcaption>Pobieranie rdzenia — tych ja zazwyczaj używam, ale każdy ma swoje preferencje co do gier 🙂</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 11 · ra-07-aktualizacja</span></div>
+        <img src="../img/ra-07-aktualizacja.jpg" alt="Aktualizator online — bazy danych, profile, nakładki, shadery" loading="lazy">
+        <figcaption>Aktualizator online — bazy danych, profile, nakładki, shadery</figcaption>
+      </figure>
+
+
+    </section>
+
+    <section class="step" id="s08">
+      <div class="step-head"><span class="step-no">08</span><h2>Zapisywanie zmian</h2></div>
+      <p>Każda zmiana w ustawieniach RetroArch musi zostać zapisana — inaczej po ponownym uruchomieniu program wróci do poprzedniego stanu.</p>
+      <div class="note"><b>Jedna zasada:</b> zawsze wybieraj <b>„Zapisz bieżącą konfigurację"</b>. Resztę opcji na tym etapie zignoruj.</div>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 12 · ra-08-menu</span></div>
+        <img src="../img/ra-08-menu.jpg" alt="Menu główne → Konfiguracje" loading="lazy">
+        <figcaption>Menu główne → Konfiguracje</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 13 · ra-08-zapis</span></div>
+        <img src="../img/ra-08-zapis.jpg" alt="Zapisz bieżącą konfigurację + potwierdzenie zapisu" loading="lazy">
+        <figcaption>Zapisz bieżącą konfigurację + potwierdzenie zapisu</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s09">
+      <div class="step-head"><span class="step-no">09</span><h2>Kolekcja gier</h2></div>
+      <p>Wybieramy folder z ROM-ami w <b>Lokalizacja treści</b> i rozpoczynamy skanowanie. Pojawią się Wasze gry posegregowane systemami.</p>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 14 · ra-09-import</span></div>
+        <img src="../img/ra-09-import.jpg" alt="Import zawartości → Skanowanie treści" loading="lazy">
+        <figcaption>Import zawartości → Skanowanie treści</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 15 · ra-09-skanowanie</span></div>
+        <img src="../img/ra-09-skanowanie.jpg" alt="Skanowanie treści — lokalizacja ROM-ów i „Rozpocznij skanowanie”" loading="lazy">
+        <figcaption>Skanowanie treści — lokalizacja ROM-ów i „Rozpocznij skanowanie”</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 16 · ra-09-playlista</span></div>
+        <img src="../img/ra-09-playlista.jpg" alt="Po skanie: posegregowane playlisty (tu Super Nintendo)" loading="lazy">
+        <figcaption>Po skanie: posegregowane playlisty (tu Super Nintendo)</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s10">
+      <div class="step-head"><span class="step-no">10</span><h2>Sterowanie</h2></div>
+      <p>Wyłączamy nakładkę ekranową (niepotrzebna, jeśli masz pada): <b>Ustawienia → Interfejs użytkownika → Nakładka ekranowa</b>.</p>
+      <p>Przypisanie pada: <b>Ustawienia → Wejście → Przypisanie RetroPad-a → Elementy sterujące portu 1 → Ustaw wszystkie elementy sterujące</b>.</p>
+      <p>Włącz mapowanie analogu na krzyżak: znajdź <b>Analog to Digital Type</b> i zmień z <code>None</code> na <code>Left Analog</code>.</p>
+      <div class="note"><b>Zapisz ustawienia sterowania</b> po zakończeniu.</div>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 17 · ra-10-nakladka-menu</span></div>
+        <img src="../img/ra-10-nakladka-menu.jpg" alt="Interfejs użytkownika → Nakładka ekranowa" loading="lazy">
+        <figcaption>Interfejs użytkownika → Nakładka ekranowa</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 18 · ra-10-nakladka</span></div>
+        <img src="../img/ra-10-nakladka.jpg" alt="Nakładka ekranu → Wyłącz" loading="lazy">
+        <figcaption>Nakładka ekranu → Wyłącz</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 19 · ra-10-wejscie</span></div>
+        <img src="../img/ra-10-wejscie.jpg" alt="Ustawienia → Wejście" loading="lazy">
+        <figcaption>Ustawienia → Wejście</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 20 · ra-10-retropad</span></div>
+        <img src="../img/ra-10-retropad.jpg" alt="Wejście → Przypisania RetroPad-a" loading="lazy">
+        <figcaption>Wejście → Przypisania RetroPad-a</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 21 · ra-10-port1</span></div>
+        <img src="../img/ra-10-port1.jpg" alt="Elementy sterujące portu 1 → Ustaw wszystkie elementy sterujące" loading="lazy">
+        <figcaption>Elementy sterujące portu 1 → Ustaw wszystkie elementy sterujące</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 22 · ra-10-analog</span></div>
+        <img src="../img/ra-10-analog.jpg" alt="Typ analogowy na cyfrowy → Lewy analog" loading="lazy">
+        <figcaption>Typ analogowy na cyfrowy → Lewy analog</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 23 · ra-10-profil</span></div>
+        <img src="../img/ra-10-profil.jpg" alt="Zapisz profil kontrolera" loading="lazy">
+        <figcaption>Zapisz profil kontrolera</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s11">
+      <div class="step-head"><span class="step-no">11</span><h2>Skróty klawiszowe</h2></div>
+      <p><b>Ustawienia → Wejście → Klawisze skrótów</b>, a potem trzy opcje, które na co dzień tylko przeszkadzają:</p>
+      <ul>
+        <li>Potwierdzanie wyjścia → <b>Wyłącz</b></li>
+        <li>Potwierdzanie zamknięcia zawartości → <b>Wyłącz</b></li>
+        <li>Potwierdzanie zresetowania zawartości → <b>Wyłącz</b></li>
+      </ul>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 24 · ra-11-skroty-menu</span></div>
+        <img src="../img/ra-11-skroty-menu.jpg" alt="Wejście → Klawisze skrótów" loading="lazy">
+        <figcaption>Wejście → Klawisze skrótów</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 25 · ra-11-skroty</span></div>
+        <img src="../img/ra-11-skroty.jpg" alt="Klawisze skrótów — domyślne przypisania" loading="lazy">
+        <figcaption>Klawisze skrótów — domyślne przypisania</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 26 · ra-11-potwierdzanie</span></div>
+        <img src="../img/ra-11-potwierdzanie.jpg" alt="Potwierdzanie wyjścia / zamknięcia / resetu → Wyłącz" loading="lazy">
+        <figcaption>Potwierdzanie wyjścia / zamknięcia / resetu → Wyłącz</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 27 · ra-11-zapis</span></div>
+        <img src="../img/ra-11-zapis.jpg" alt="Zapis konfiguracji po zmianach" loading="lazy">
+        <figcaption>Zapis konfiguracji po zmianach</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s12"><div class="step-head"><span class="step-no">12</span><h2>Foldery i BIOS</h2></div>
+      <p>Możesz zostać przy domyślnych lokalizacjach, ale ja ustawiam swoje foldery na <b>System/BIOS</b>, <b>save'y</b> i <b>zapisy stanu</b> – wszystko mam wtedy w jednym miejscu i nic nie przepadnie przy czyszczeniu albo zmianie konfiguracji. U Ciebie mogą to być inne lokalizacje.</p>
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 28 · ra-12-katalog</span></div>
+        <img src="../img/ra-12-katalog.jpg" alt="Katalog: System/BIOS, Zapisz pliki, Zapisy stanu" loading="lazy">
+        <figcaption>Katalog: System/BIOS, Zapisz pliki, Zapisy stanu</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 29 · ra-12-bios-wykaz</span></div>
+        <img src="../img/ra-12-bios-wykaz.jpg" alt="Wykaz plików BIOS (System/BIOS) — grafika poglądowa: co jest potrzebne dla których systemów" loading="lazy">
+        <figcaption>Wykaz plików BIOS (System/BIOS) — grafika poglądowa: co jest potrzebne dla których systemów</figcaption>
+      </figure>
+
+
+    </section>
+
+    <section class="step" id="s13">
+      <div class="step-head"><span class="step-no">13</span><h2>Widoczność menu</h2></div>
+      <p>Chowamy niepotrzebne elementy: <b>Ustawienia → Interfejs użytkownika → Widoczność pozycji menu</b> i wyłączamy wybrane pozycje.</p>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 30 · ra-13-widocznosc</span></div>
+        <img src="../img/ra-13-widocznosc.jpg" alt="Widoczność pozycji menu — wyłączamy zbędne" loading="lazy">
+        <figcaption>Widoczność pozycji menu — wyłączamy zbędne</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s14">
+      <div class="step-head"><span class="step-no">14</span><h2>Zapisy stanu</h2></div>
+      <p><b>Ustawienia → Zapisywanie:</b></p>
+      <ul>
+        <li><b>Zapis stanu: Automatyczne zapisywanie → Włącz</b> — emulator sam robi zapis w tle przy zamknięciu gry</li>
+        <li><b>Zapis stanu: Automatyczne ładowanie → Włącz</b> — po ponownym odpaleniu wracasz dokładnie tam, gdzie skończyłeś</li>
+        <li><b>Zapis stanu: Miniatury → Włącz</b> — podgląd ekranu przy wyborze slotu</li>
+      </ul>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 31 · ra-14-zapisywanie</span></div>
+        <img src="../img/ra-14-zapisywanie.jpg" alt="Zapisywanie: automatyczny zapis stanu, ładowanie i miniatury" loading="lazy">
+        <figcaption>Zapisywanie: automatyczny zapis stanu, ładowanie i miniatury</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="step" id="s15"><div class="step-head"><span class="step-no">15</span><h2>Pierwsza gra</h2></div>
+      <p>Przy pierwszym odpaleniu gry z nowego systemu RetroArch poprosi Cię o <b>przypisanie rdzenia (core)</b> – wybierasz go raz i po sprawie.</p>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>RA instrukcja 33 · ra-15-sugerowane-rdzenie</span></div>
+        <img src="../img/ra-15-sugerowane-rdzenie.jpg" alt="Sugerowane rdzenie — RetroArch podpowiada listę rdzeni" loading="lazy">
+        <figcaption>Sugerowane rdzenie — RetroArch podpowiada listę; wybierasz jeden i grasz dalej</figcaption>
+      </figure>
+
+      <p>Każdy rdzeń ma własne opcje (np. skalowanie, filtrowanie czy ustawienia konkretnej konsoli), ale spokojnie: na standardowych ustawieniach da się grać od razu. Jeśli ten poradnik kogoś zainteresuje i będą pytania, dorzucę część drugą z głębszym grzebaniem w opcjach rdzeni i shaderach.</p>
+
+      <div class="note">Zachęcam do komentarzy na tej stronie lub na Facebooku. To mnie zmotywuje do działania.</div>
+</section>
+
+    <section class="comments" id="komentarze">
+      <h2 class="comments-title">Komentarze</h2>
+      <div id="comments-mount"></div>
+      <p class="comments-hint" id="comments-fallback">Komentarze nie są jeszcze podpięte — instrukcja w <code>README.md</code>.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek · RetroArch na Androidzie — poradnik krok po kroku
+</footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/comments.js"></script>
+</body>
+</html>

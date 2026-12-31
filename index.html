@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsolowy powrót — poradniki, testy i newsy</title>
+<meta name="description" content="Retro handheldy, emulacja i konfiguracja konsol — poradniki krok po kroku, testy sprzętu i newsy.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">retro handheldy · emulacja</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="index.html" class="on">Start</a>
+    <a href="index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="index.html#posts-grid" data-type="test">Testy</a>
+    <a href="o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+<div class="hero" style="padding-top:52px;padding-bottom:26px">
+  <div class="kicker">poradniki · testy · newsy</div>
+  <h1>Konsolowy <em>powrót</em></h1>
+  <p class="lead">Retro handheldy, emulacja i konfiguracja konsol. Wszystko sprawdzone na własnym sprzęcie — krok po kroku, bez lania wody.</p>
+</div>
+
+<div class="homewrap">
+
+  <div class="filters" id="posts-filters">
+    <button data-type="all" class="active">Wszystko</button>
+    <button data-type="poradnik">Poradniki</button>
+    <button data-type="news">Newsy</button>
+    <button data-type="test">Testy</button>
+  </div>
+
+  <div class="grid" id="posts-grid"></div>
+
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek — retro handheldy, emulacja, konfiguracja krok po kroku · <a href="admin.html" style="color:#4d5f78">edytor</a>
+</footer>
+
+<script src="data/posts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

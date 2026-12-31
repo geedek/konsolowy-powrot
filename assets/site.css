@@ -1,0 +1,143 @@
+/* ============================================================
+   Konsolowy powrót — style rozszerzeń serwisu
+   (karty, filtry, komentarze, artykuły)
+   ============================================================ */
+
+.pubbar{max-width:1280px;margin:0 auto;padding:10px 28px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.navlinks{display:flex;gap:10px;margin-left:auto}
+.navlinks a{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);
+  border:1px solid var(--line2);border-radius:8px;padding:5px 12px;text-decoration:none;
+}
+.navlinks a:hover{color:var(--teal);border-color:rgba(46,230,168,.5);text-decoration:none}
+.navlinks a.on{color:var(--teal);border-color:var(--teal);background:rgba(46,230,168,.08)}
+
+/* --- strona główna --- */
+.homewrap{max-width:1280px;margin:0 auto;padding:0 28px 80px;position:relative;z-index:2}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
+.filters button{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.5px;
+  background:transparent;color:var(--dim);border:1px solid var(--line2);
+  border-radius:999px;padding:7px 16px;cursor:pointer;transition:.15s;
+}
+.filters button:hover{color:var(--txt);border-color:rgba(46,230,168,.45)}
+.filters button.active{color:#04120e;background:var(--teal);border-color:var(--teal);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+
+.card{
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg, rgba(17,24,40,.95), rgba(13,18,30,.95));
+  border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;text-decoration:none;color:inherit;
+  transition:transform .16s, border-color .16s, box-shadow .16s;
+}
+.card:hover{
+  transform:translateY(-3px);border-color:rgba(46,230,168,.55);text-decoration:none;
+  box-shadow:0 12px 34px rgba(0,0,0,.45), 0 0 24px rgba(46,230,168,.10);
+}
+.card .thumb{
+  aspect-ratio:16/9;background:#0b1019;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background-image:repeating-linear-gradient(45deg, rgba(39,54,78,.30) 0 10px, transparent 10px 20px);
+}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb span{font-family:'JetBrains Mono',monospace;font-size:11px;color:#4d5f78}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{
+  align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:5px;
+  border:1px solid var(--line2);color:var(--dim);
+}
+.tag.poradnik{color:var(--teal);border-color:rgba(46,230,168,.45);background:rgba(46,230,168,.07)}
+.tag.news{color:var(--magenta);border-color:rgba(255,77,143,.45);background:rgba(255,77,143,.07)}
+.tag.test{color:#8fb4ff;border-color:rgba(143,180,255,.45);background:rgba(143,180,255,.07)}
+.card h3{
+  font-family:'Chakra Petch',sans-serif;font-size:19px;line-height:1.25;margin:2px 0 0;color:#fff;
+}
+.card p{margin:0;font-size:13.5px;color:var(--dim);flex:1}
+.card .meta{
+  margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5f7089;
+  display:flex;gap:12px;align-items:center;
+}
+
+/* --- komentarze --- */
+.comments{
+  margin:34px 0 0;padding:24px 26px 28px;background:rgba(17,24,40,.9);
+  border:1px solid var(--line);border-radius:var(--radius);scroll-margin-top:90px;
+}
+.comments-title{
+  font-family:'Chakra Petch',sans-serif;font-size:22px;margin:0 0 6px;
+}
+.comments-hint{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim)}
+.comments-hint a{color:var(--teal)}
+.giscus, .giscus-frame{width:100%}
+.comments .note{margin-top:14px}
+
+/* --- artykuł: góra --- */
+.backlink{
+  display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);
+}
+.backlink:hover{color:var(--teal);text-decoration:none}
+
+@media (max-width:900px){
+  .pubbar{padding:10px 16px 0}
+  .homewrap{padding:0 16px 60px}
+  .grid{grid-template-columns:1fr}
+}
+
+/* --- lightbox --- */
+.shot img{cursor:zoom-in}
+.lightbox{
+  position:fixed;inset:0;z-index:99;display:none;
+  align-items:center;justify-content:center;
+  background:rgba(5,8,14,.94);padding:24px;
+  backdrop-filter:blur(4px);
+}
+.lightbox.on{display:flex}
+.lightbox img{
+  max-width:min(1400px,96vw);max-height:92vh;width:auto;height:auto;
+  border:1px solid var(--line2);border-radius:10px;
+  box-shadow:0 0 60px rgba(46,230,168,.12);
+}
+.lightbox .x{
+  position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;
+  color:var(--dim);font-size:13px;border:1px solid var(--line2);
+  border-radius:8px;padding:6px 12px;cursor:pointer;background:rgba(10,14,24,.8);
+}
+.lightbox .x:hover{color:var(--teal);border-color:var(--teal)}
+
+/* zrzuty: ogranicz szerokość, żeby strona nie była kilometrowa */
+.shot{max-width:720px;margin-left:auto;margin-right:auto}
+@media (max-width:760px){ .shot{max-width:100%} }
+
+/* --- nagłówek artykułu --- */
+.arthead{margin:8px 0 22px}
+.arthead .kicker{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;
+  color:var(--magenta);text-transform:uppercase;margin-bottom:8px;
+}
+.arthead h1{
+  font-family:'Chakra Petch',sans-serif;font-weight:700;
+  font-size:clamp(26px,4vw,42px);line-height:1.1;margin:0 0 10px;color:#fff;
+  text-shadow:2px 2px 0 rgba(46,230,168,.28);
+}
+.arthead .lead{color:var(--dim);font-size:15.5px;margin:0}
+
+/* --- osadzone wideo (YouTube) --- */
+.video{
+  position:relative;width:100%;max-width:720px;margin:14px auto 10px;
+  aspect-ratio:16/9;border:1px solid var(--line2);border-radius:10px;overflow:hidden;
+  background:#000;box-shadow:0 0 40px rgba(46,230,168,.06);
+}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* --- linki w treści --- */
+.step p a, .step li a, td a, .step figcaption a{
+  border-bottom:1px dotted rgba(46,230,168,.55); text-decoration:none;
+}
+.step p a:hover, .step li a:hover, td a:hover, .step figcaption a:hover{
+  border-bottom-color:var(--teal); color:var(--teal);
+}

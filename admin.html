@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edytor treści | Konsolowy powrót</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Edytor</div>
+    <div class="top-spacer"></div>
+    <div class="pill" id="save-state">niezapisane</div>
+  </div>
+</header>
+
+<div class="adminwrap">
+
+  <div class="adm-head">
+    <h1>Edytor treści</h1>
+    <p>Dodawaj, edytuj i usuwaj wpisy. Zmiany zapisują się od razu w repozytorium (jeśli podasz token) albo pobierz pliki i wgraj je ręcznie.</p>
+  </div>
+
+  <!-- USTAWIENIA -->
+  <section class="adm-card">
+    <h2>1. Połączenie z repozytorium</h2>
+    <div class="adm-row">
+      <label>Repozytorium (użytkownik/nazwa)
+        <input id="cfg-repo" placeholder="geedek/konsolowy-powrot">
+      </label>
+      <label>Token GitHub (opcjonalny — bez niego pobierzesz pliki)
+        <input id="cfg-token" type="password" placeholder="github_pat_... lub ghp_...">
+      </label>
+    </div>
+    <div class="adm-row">
+      <button class="btn" id="btn-save-cfg">Zapisz ustawienia</button>
+      <button class="btn ghost" id="btn-load">Wczytaj wpisy z repo</button>
+      <span class="adm-note" id="cfg-state"></span>
+    </div>
+    <details class="adm-help">
+      <summary>Jak zdobyć token? (kliknij)</summary>
+      <ol>
+        <li>Wejdź na <b>github.com</b> → kliknij swoje konto (prawy górny róg) → <b>Settings</b>.</li>
+        <li>Na samym dole lewej kolumny: <b>Developer settings</b>.</li>
+        <li><b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Nazwa: <code>edytor-strony</code>, ważność: np. 1 rok.</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b> → wybierz <code>konsolowy-powrot</code>.</li>
+        <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> ustaw na <b>Read and write</b>.</li>
+        <li>Kliknij <b>Generate token</b> i skopiuj (pokazuje się tylko raz).</li>
+        <li>Wklej tutaj i kliknij „Zapisz ustawienia". Token zostaje tylko w Twojej przeglądarce.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- LISTA WPISÓW -->
+  <section class="adm-card">
+    <h2>2. Wpisy <span class="adm-count" id="posts-count"></span></h2>
+    <div class="adm-row">
+      <button class="btn" id="btn-new">+ Nowy wpis</button>
+      <button class="btn ghost" id="btn-reload">Odśwież listę</button>
+    </div>
+    <div id="posts-list" class="adm-list"></div>
+  </section>
+
+  <!-- EDYTOR -->
+  <section class="adm-card" id="editor-card" style="display:none">
+    <h2 id="editor-title">Edytuj wpis</h2>
+
+    <div class="adm-row">
+      <label>Typ
+        <select id="f-type">
+          <option value="poradnik">Poradnik</option>
+          <option value="test">Test</option>
+          <option value="news">News</option>
+        </select>
+      </label>
+      <label>Data
+        <input id="f-date" placeholder="31.12.2026">
+      </label>
+      <label>Czas czytania
+        <input id="f-read" placeholder="8 min">
+      </label>
+    </div>
+
+    <label>Tytuł
+      <input id="f-title" placeholder="Np. Anbernic RG476H — test">
+    </label>
+
+    <label>Krótki opis (na kartę, 1–2 zdania)
+      <textarea id="f-excerpt" rows="2"></textarea>
+    </label>
+
+    <div class="adm-row">
+      <label>Ścieżka pliku (artykuł)
+        <input id="f-url" placeholder="poradniki/moj-nowy-test.html">
+      </label>
+      <label>Okładka (opcjonalnie)
+        <input id="f-image" placeholder="img/cover.jpg">
+      </label>
+    </div>
+
+    <div class="adm-tabs">
+      <button type="button" class="tab on" data-mode="blocks">Bloki (prosto)</button>
+      <button type="button" class="tab" data-mode="html">HTML (zaawansowane)</button>
+    </div>
+
+    <div id="blocks-wrap">
+      <div class="adm-row" id="block-add">
+        <button type="button" class="btn ghost" data-add="section">+ Nagłówek kroku</button>
+        <button type="button" class="btn ghost" data-add="p">+ Akapit</button>
+        <button type="button" class="btn ghost" data-add="ul">+ Lista</button>
+        <button type="button" class="btn ghost" data-add="img">+ Zdjęcie</button>
+        <button type="button" class="btn ghost" data-add="note">+ Wskazówka</button>
+        <button type="button" class="btn ghost" data-add="warn">+ Ostrzeżenie</button>
+        <button type="button" class="btn ghost" data-add="code">+ Kod</button>
+      </div>
+      <div id="blocks" class="blk-list"></div>
+    </div>
+
+    <label id="body-html-label" style="display:none">Treść artykułu (HTML — sekcje)
+      <textarea id="f-body" rows="18" spellcheck="false"></textarea>
+    </label>
+
+    <div class="adm-row">
+      <button class="btn ghost" id="btn-preview-toggle">Podgląd</button>
+      <button class="btn" id="btn-save-post">Zapisz wpis</button>
+      <button class="btn ghost" id="btn-cancel">Anuluj</button>
+      <span class="adm-note" id="editor-note"></span>
+    </div>
+
+    <div id="preview-box" class="adm-preview" style="display:none"></div>
+
+    <details class="adm-help">
+      <summary>Ściągawka: jak pisać treść</summary>
+      <pre class="adm-code">&lt;section class="step" id="s01"&gt;
+  &lt;div class="step-head"&gt;&lt;span class="step-no"&gt;01&lt;/span&gt;&lt;h2&gt;Tytuł kroku&lt;/h2&gt;&lt;/div&gt;
+  &lt;p&gt;Akapit tekstu.&lt;/p&gt;
+  &lt;ul&gt;&lt;li&gt;punkt&lt;/li&gt;&lt;/ul&gt;
+
+  &lt;figure class="shot"&gt;
+    &lt;div class="bar"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;zrzut&lt;/span&gt;&lt;/div&gt;
+    &lt;img src="../img/nazwa.jpg" alt="opis" loading="lazy"&gt;
+    &lt;figcaption&gt;Podpis pod zrzutem.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;div class="note"&gt;Wskazówka (turkus).&lt;/div&gt;
+  &lt;div class="note warn"&gt;Ostrzeżenie (magenta).&lt;/div&gt;
+&lt;/section&gt;</pre>
+    </details>
+  </section>
+
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · edytor treści (<a href="index.html">wróć na stronę</a>)
+</footer>
+
+<script src="assets/blocks.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

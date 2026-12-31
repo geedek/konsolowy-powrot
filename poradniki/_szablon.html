@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYTUŁ WPISU | Konsolowy powrót</title>
+<meta name="description" content="Krótki opis wpisu (do 160 znaków).">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">tytuł · kategoria</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="../index.html">Start</a>
+    <a href="../index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="../index.html#posts-grid" data-type="test">Testy</a>
+    <a href="../index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="../o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Spis treści</h4>
+    <a href="#s01"><b>01</b> Pierwsza sekcja</a>
+    <a href="#s02"><b>02</b> Druga sekcja</a>
+  </nav>
+
+  <main>
+    <a class="backlink" href="../index.html">← wróć do strony głównej</a>
+
+    <header class="arthead">
+      <div class="kicker">poradnik</div>
+      <h1>Tytuł artykułu</h1>
+      <p class="lead">Krótki opis artykułu (1–2 zdania).</p>
+    </header>
+
+    <section class="step" id="s01">
+      <div class="step-head"><span class="step-no">01</span><h2>Pierwsza sekcja</h2></div>
+      <p>Treść akapitu.</p>
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>zrzut</span></div>
+        <!-- podmień na: <img src="../img/nazwa.png" alt=""> -->
+        <div class="ph">[ zrzut ekranu: opis ]</div>
+        <figcaption>Podpis pod zrzutem.</figcaption>
+      </figure>
+      <div class="note">Wskazówka (turkusowa ramka).</div>
+      <div class="note warn">Ostrzeżenie (magenta ramka).</div>
+    </section>
+
+    <section class="step" id="s02">
+      <div class="step-head"><span class="step-no">02</span><h2>Druga sekcja</h2></div>
+      <p>Treść akapitu.</p>
+    </section>
+
+    <section class="comments" id="komentarze">
+      <h2 class="comments-title">Komentarze</h2>
+      <div id="comments-mount"></div>
+      <p class="comments-hint" id="comments-fallback">Komentarze nie są jeszcze podpięte — instrukcja w <code>README.md</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek
+</footer>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/comments.js"></script>
+</body>
+</html>
