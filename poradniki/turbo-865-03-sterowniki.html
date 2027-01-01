@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo 865 #3 — Sterowniki GPU | Retroid Pocket 5, Flip 2 i inne z Snapdragon 865 | Konsolowy powrót</title>
+<meta name="description" content="Sterowniki GPU na Retroidach z Snapdragonem 865 (Adreno 650): systemowy .746, Turnip, MrPurple, gmem/sysmem, autotuner. Co to jest, po co i który wybrać.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">Turbo 865 · #3 Sterowniki</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="../index.html">Start</a>
+    <a href="../index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="../index.html#posts-grid" data-type="test">Testy</a>
+    <a href="../index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="../o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Spis treści</h4>
+    <a href="#s01"><b>01</b> Wstęp</a>
+    <a href="#s02"><b>02</b> Snapdragon 865 i Adreno 650</a>
+    <a href="#s03"><b>03</b> Sterownik systemowy</a>
+    <a href="#s04"><b>04</b> Po co to wszystko?</a>
+    <a href="#s05"><b>05</b> Eden i problem na A650</a>
+    <a href="#s06"><b>06</b> Nowsze systemowe — skąd</a>
+    <a href="#s07"><b>07</b> Turnip: expansion pack</a>
+    <a href="#s08"><b>08</b> Który jest najlepszy?</a>
+    <a href="#s09"><b>09</b> Zależnie od emulatora</a>
+    <a href="#s10"><b>10</b> YABP — zabezpieczenie</a>
+    <a href="#s11"><b>11</b> Autorzy i podziękowania</a>
+  </nav>
+
+  <main>
+    <a class="backlink" href="../index.html">← wróć do strony głównej</a>
+
+    <header class="arthead">
+      <div class="kicker">poradnik · Turbo 865 #3</div>
+      <h1>Turbo 865 #3 — Sterowniki GPU</h1>
+      <p class="lead">Trzecia część cyklu. Tym razem bardziej teoria niż dłubanie w konsoli: czym jest sterownik systemowy, czym są Turnipy i dlaczego „najlepszy" nie znaczy „najnowszy".</p>
+      <p class="byline">Autor instrukcji: <b>dooshpastesh</b> (Discord) · oryginalne creditsy: <b>The412Banner</b> · publikacja: Geedek</p>
+    </header>
+
+    <div class="cycle-nav">
+      <a class="cy" href="turbo-865-01-root.html">#1 Root</a>
+      <a class="cy" href="turbo-865-02-overclock.html">#2 Overclock</a>
+      <span class="cy on">#3 Sterowniki GPU</span>
+    </div>
+
+    <section class="step" id="s01">
+      <div class="step-head"><span class="step-no">01</span><h2>Wstęp</h2></div>
+      <p>Witam wszystkich bardzo serdecznie — czas na trzecią część poradnika Retroid. Dziś zajmiemy się ogólnym pojęciem: <b>#sterowniki</b>. Bardziej teoria do poczytania niż samo dłubanie w konsoli.</p>
+    </section>
+
+    <section class="step" id="s02">
+      <div class="step-head"><span class="step-no">02</span><h2>Snapdragon 865 i Adreno 650</h2></div>
+      <p>Temat rzeka, ale kto gra na Retroidzie, musiał choć raz zetknąć się z pojęciami takimi jak <b>Turnip</b>, <b>A6xx</b> i podobnymi. W sercu (większości) naszych Pocketów bije Snapdragon 865, wspierany przez układ graficzny <b>Adreno 650</b> — i to na nim się skupię. To ważna informacja, bo nią kierując się, dobieramy odpowiednie sterowniki.</p>
+      <p>Niektóre emulatory — takie jak <b>Eden</b> — podpowiadają, a wręcz umożliwiają ściągnięcie i instalację odpowiedniego pliku. Z innymi musimy sami walczyć, a do niektórych nie da się zainstalować dodatkowego sterownika w ogóle.</p>
+      <div class="note">Dlaczego mówię „dodatkowego"? Sprawa jest prosta: <b>Turnip czy MrPurple to nie zamiennik sterownika systemowego, a sterownik dodatkowy</b> — nakładka na ten wbudowany.</div>
+      <p>Każdy może sprawdzić przy pomocy narzędzi diagnostycznych (albo w Edenie), jaką wersję systemowego sterownika ma zainstalowaną. W konsolach Retroid z grafiką A650 jest to wersja <b>.746</b>.</p>
+    </section>
+
+    <section class="step" id="s03">
+      <div class="step-head"><span class="step-no">03</span><h2>Sterownik systemowy</h2></div>
+      <p>To gotowy sterownik przygotowany przez <b>Qualcomm</b> i wprasowany w system operacyjny. Jak każdy system bez sterownika grafiki nie ruszy — potrzebujemy tej solidnej podstawy, żeby cieszyć się obrazem na ekranie. Niestety nie ma możliwości aktualizacji tego komponentu ani tym bardziej modyfikacji przez zwykłego użytkownika.</p>
+      <div class="note warn">Grzebanie przy systemowym sterowniku może doprowadzić do destabilizacji, a wręcz całkowitego ubicia urządzenia — przekonałem się o tym osobiście i <b>szczerze odradzam to bez przygotowania teoretycznego i odpowiednich narzędzi</b>.</div>
+    </section>
+
+    <section class="step" id="s04">
+      <div class="step-head"><span class="step-no">04</span><h2>Skoro nie można — to po co o tym pisać?</h2></div>
+      <p>Do podmiany sterownika <b>wystarczy root</b>. Nie trzeba pisać Androida na nowo ani pracować w Qualcomm — wystarczy odpowiedni <b>moduł Magisk</b>, który wstrzyknie i podmieni wymagane pliki bez naruszania struktury systemu. Zyskujemy nowszy sterownik, bogatszy o pewne komponenty: może wydajniejszy, a może z nowymi błędami.</p>
+      <p>Z doświadczenia: w emulatorach, które korzystają wyłącznie ze sterownika systemowego (np. <b>NetherSX2</b>), <b>nie zauważyłem znaczących różnic</b> w wydajności — ot, zmienił się numerek i tyle.</p>
+    </section>
+
+    <section class="step" id="s05">
+      <div class="step-head"><span class="step-no">05</span><h2>Eden i problem na Adreno 650</h2></div>
+      <p>Zupełnie niedawno Discord Edena obiegła lakoniczna informacja, że deweloperzy mają trudności z utrzymaniem kompatybilności coraz to nowszych buildów Eden z dość starymi i „biednymi" w komponenty sterownikami w naszych pocketach. Zaczynacie łączyć kropki?</p>
+      <p>Gdzieś między wersją <b>0.1.1</b> a <b>0.2rc1</b> pojawiła się dziura i problemy ze stabilnością tego emulatora na konsolach z <b>Adreno 650</b>. Tym razem udało się wymyślić sposób na ominięcie przeszkody. Niestety — ponieważ obecne sterowniki (Turnip, MrPurple, StevenMXZ) skupiają się na urządzeniach o większych możliwościach i inaczej zaprojektowanych — nie wiadomo, jak długo uda się ten stan zachować i czy wsparcie dla SD865 będzie trwać.</p>
+      <p>Emulator korzysta ze sterownika systemowego jako podstawy do wykonywania kodu, tłumacząc go przy pomocy bibliotek Vulkan i innych komponentów. Doskonałym wsparciem tej pracy są rozszerzenia potocznie nazywane <b>sterownikami Turnip</b> — zestawy dodatkowych bibliotek i narzędzi uzupełniające „biedną" podstawę systemową, która z założenia służy do natywnych aplikacji Android, a nie do złożonej emulacji.</p>
+    </section>
+
+    <section class="step" id="s06">
+      <div class="step-head"><span class="step-no">06</span><h2>Nowsze systemowe — skąd je brać</h2></div>
+      <p>Z pomocą przychodzi podmiana sterownika systemowego na nowszy, w którym będą już niezbędne narzędzia, zaktualizowane do wersji, która wesprze nowsze Turnipy. Nie da się jednak aktualizować w nieskończoność — ktoś te sterowniki musi pisać, a sam Qualcomm nigdy nie przewidział aktualizacji dla naszych konsol.</p>
+      <p>Tu z pomocą przychodzą <b>inne urządzenia, wydane później</b>, z nowszymi sterownikami — które „amatorzy zabaw wybebeszają nam ku uciesze". Autor używa dwóch systemowych:</p>
+      <ul>
+        <li><b>819.0.2</b> — dość popularny, wydłubany z Oculusa, działa sprawnie</li>
+        <li><b>762.41</b> — ostatni stabilny sterownik specjalnie pod urządzenie z Androidem ze Snapdragonem 865 i Adreno 650 (od znajomego)</li>
+      </ul>
+      <p>Oba są stabilne, ale <b>różnie wpływają na różne emulatory</b> (np. NetherSX2, Eden) — musicie ocenić sami.</p>
+      <div class="note warn">
+        <b>Uwaga o sterownikach systemowych:</b> sterowniki, z których korzystam (819.0.2 oraz 762.41), <b>postaram się zdobyć i udostępnić</b> — jak tylko będę miał linki, zaktualizuję ten poradnik.<br><br>
+        Na tę chwilę podaję <b>inny moduł — 819v2</b> (Adreno 650, v819.1/819.2, autor <i>project_2501</i>), który <b>powinien dać ten sam efekt</b>. Nie testowałem go osobiście, więc <b>100% pewności nie mam</b> — ale jeśli chcesz poeksperymentować, to dobry punkt wyjścia.<br><br>
+        Nie ma się czego bać: moduł systemowy to tylko nakładka na system, a <b>YABP</b> (polecam zainstalować wcześniej) po trzech nieudanych restartach wyłączy moduły i przywróci system. Zanim cokolwiek wgrasz — zrób kopię i miej pod ręką sposób na powrót do stocka (część #1).
+      </div>
+      <p>Linki do 819v2:</p>
+      <ul>
+        <li><a href="https://github.com/FaeyDev/A6XX-819v2" target="_blank" rel="noopener">github.com/FaeyDev/A6XX-819v2</a> — źródło modułu (GPLv3)</li>
+        <li><a href="https://xdaforums.com/t/adreno-650-819v2-adreno-730-version-837-magisk-driver-update-module-cn-row-aosp-compatible.4739332/" target="_blank" rel="noopener">XDA — Adreno 650 819v2 + Adreno 730 (837) Magisk Driver Update Module</a> (wymaga konta na XDA)</li>
+      </ul>
+    </section>
+
+    <section class="step" id="s07">
+      <div class="step-head"><span class="step-no">07</span><h2>Turnip: expansion pack</h2></div>
+      <p>Jak wspomniałem — to dodatkowe zestawy narzędzi, taki <b>expansion pack</b> do tego, co już mamy w systemie. Możemy podmienić sterownik systemowy i podratować sytuację, ale <b>nie da się magicznie zamienić A650 w A740</b>. Są pewne ograniczenia: architektura, możliwości i inne „czarodziejskie słowa", które się zmieniły poza nazwą karty graficznej. Im nowsze Turnipy, tym większa szansa na brak kompatybilności — a podmiana sterownika systemowego może nie wystarczyć z powodu braku komponentów obecnych w mocniejszych urządzeniach.</p>
+    </section>
+
+    <section class="step" id="s08">
+      <div class="step-head"><span class="step-no">08</span><h2>Który sterownik jest najlepszy?</h2></div>
+      <p>Na to nie ma prostej odpowiedzi — jest za to odpowiedź wymijająca: <b>ten, który działa u Ciebie najlepiej</b>. Czy najnowszy, czy trochę starszy — trzeba przetestować metodą prób i błędów. Różne gry mają różne silniki i potrzebują innych komponentów. Okazuje się, że nie zawsze najnowszy jest najlepszy — czasem takie „starocie" jak <b>24.3.0 R9v2</b> okazują się lepsze niż T24 czy 26.1.</p>
+      <p>Warto też pochwalić twórców za to, jak szybko rozwija się świat dodatkowych sterowników. Niemniej jednak jeśli nasza przysłowiowa „dupa" zostaje z tyłu, to nic nie możemy z tym zrobić… no chyba że możemy.</p>
+    </section>
+
+    <section class="step" id="s09">
+      <div class="step-head"><span class="step-no">09</span><h2>Zależnie od emulatora</h2></div>
+      <ul>
+        <li><b>Eden</b> — czasem rusza grę jedynie na <b>sterowniku systemowym</b> (pomagają nowsze systemowe); jeśli Turnip, to najczęściej od <b>MrPurple</b> — T19 albo T24</li>
+        <li><b>Emulacja Windows</b> — <b>Kimchi</b> sprawuje się znacznie lepiej</li>
+        <li><b>gmem</b> — forsuje wykonanie kodu na GPU</li>
+        <li><b>sysmem</b> — forsuje wykonanie na CPU</li>
+        <li><b>Autotuner (StevenMXZ freedreno)</b> — sam dobiera środowisko tłumaczenia w zależności od danych; pierwsze uruchomienia gry nie zapowiadają sukcesu, ale w miarę grania sterownik się „stroi" i wydajność rośnie</li>
+      </ul>
+    </section>
+
+    <section class="step" id="s10">
+      <div class="step-head"><span class="step-no">10</span><h2>YABP — zabezpieczenie</h2></div>
+      <p>Na koniec jak zwykle o bezpieczeństwie. Jeżeli komukolwiek przyjdzie na myśl testować sterowniki systemowe — a tym bardziej inne niż te, które udostępniam — <b>gorąco polecam moduł Magisk YABP</b>. W razie crashu sterownika przy uruchomieniu systemu i bootloopu ten moduł po <b>trzech restartach</b> dezaktywuje wszystkie moduły i uruchamia system bez nich.</p>
+      <p><a href="https://github.com/rhythmcache/YetAnotherBootloopProtector/releases" target="_blank" rel="noopener">github.com/rhythmcache/YetAnotherBootloopProtector/releases</a></p>
+    </section>
+
+    <section class="step" id="s11">
+      <div class="step-head"><span class="step-no">11</span><h2>Autorzy i podziękowania</h2></div>
+      <p><b>Autor instrukcji:</b> <b>dooshpastesh</b> (Discord) — cała praca: teoria, wnioski z testów i uwagi z tej strony są jego autorstwa.</p>
+      <p><b>Oryginalne creditsy: The412Banner</b> — obrazy boot, overclock i narzędzia z repozytorium <a href="https://github.com/The412Banner/Banners-No-PC-Retroid-Overclock/releases" target="_blank" rel="noopener">Banners-No-PC-Retroid-Overclock</a> są jego pracą.</p>
+      <p class="adm-note" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim)">Publikacja: Geedek — wklejenie gotowego poradnika na stronę.</p>
+    </section>
+
+    <section class="comments" id="komentarze">
+      <h2 class="comments-title">Komentarze</h2>
+      <div id="comments-mount"></div>
+      <p class="comments-hint" id="comments-fallback">Komentarze nie są jeszcze podpięte — instrukcja w <code>README.md</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek — Turbo 865 #3: Sterowniki GPU
+</footer>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/comments.js"></script>
+</body>
+</html>
