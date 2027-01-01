@@ -3,7 +3,7 @@
     "type": "poradnik",
     "title": "Turbo 865 #1 — Root (Retroid Pocket 5, Flip 2 i inne z Snapdragon 865)",
     "excerpt": "Root na konsolach z SD865 bez komputera: O2P Tweaks → EZ Root → Magisk. Plus jak usunąć root i „kącik dla desperatów”.",
-    "date": "01.01.2027",
+    "date": "24.02.2026",
     "read": "7 min",
     "url": "poradniki/turbo-865-01-root.html",
     "image": "img/865-ez-root.jpg"
@@ -12,7 +12,7 @@
     "type": "poradnik",
     "title": "Turbo 865 #2 — Overclock (Retroid Pocket 5, Flip 2 i inne z Snapdragon 865)",
     "excerpt": "Overclock Snapdragona 865 na Retroidach: obraz cpufreq przez FKM, 905 MHz zamiast 670, +35% na high performance. Termika bez zmian.",
-    "date": "01.01.2027",
+    "date": "24.02.2026",
     "read": "6 min",
     "url": "poradniki/turbo-865-02-overclock.html",
     "image": "img/865-oc-cpufreq.jpg"
@@ -21,7 +21,7 @@
     "type": "poradnik",
     "title": "Turbo 865 #3 — Sterowniki GPU (Retroid Pocket 5, Flip 2 i inne z Snapdragon 865)",
     "excerpt": "Sterowniki na Adreno 650: systemowy .746, Turnip, MrPurple, gmem/sysmem, autotuner. Co to jest, po co i który wybrać.",
-    "date": "01.01.2027",
+    "date": "24.02.2026",
     "read": "9 min",
     "url": "poradniki/turbo-865-03-sterowniki.html",
     "thumb": "Turbo 865 #3 · Sterowniki GPU"
