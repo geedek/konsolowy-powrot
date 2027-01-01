@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo 865 #2 — Overclock | Retroid Pocket 5, Flip 2 i inne z Snapdragon 865 | Konsolowy powrót</title>
+<meta name="description" content="Overclock na Retroidach z Snapdragonem 865 (RP5, Flip 2, RP Mini v2): obraz cpufreq przez Franco Kernel Manager, 905 MHz zamiast 670 MHz, +35% na high performance. Termika bez zmian.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">Turbo 865 · #2 Overclock</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="../index.html">Start</a>
+    <a href="../index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="../index.html#posts-grid" data-type="test">Testy</a>
+    <a href="../index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="../o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Spis treści</h4>
+    <a href="#s01"><b>01</b> Wstęp i disclaimer</a>
+    <a href="#s02"><b>02</b> Dla kogo (tylko Retroid + SD865)</a>
+    <a href="#s03"><b>03</b> Czy warto? Plusy i wady</a>
+    <a href="#s04"><b>04</b> Co daje overclock (cpufreq)</a>
+    <a href="#s05"><b>05</b> Krok po kroku</a>
+    <a href="#s06"><b>06</b> Jak usunąć overclock</a>
+    <a href="#s07"><b>07</b> UWAGA: Magisk v30 / fw .189</a>
+    <a href="#s08"><b>08</b> Autorzy i podziękowania</a>
+  </nav>
+
+  <main>
+    <a class="backlink" href="../index.html">← wróć do strony głównej</a>
+
+    <header class="arthead">
+      <div class="kicker">poradnik · Turbo 865 #2</div>
+      <h1>Turbo 865 #2 — Overclock</h1>
+      <p class="lead">Ciąg dalszy wyciskania soków z Retroidów. Podkręcamy Snapdragona 865 — obrazem cpufreq przez Franco Kernel Manager. Efekt: cała biblioteka Switcha stabilnie, termika bez zmian.</p>
+      <p class="byline">Autor instrukcji: <b>dooshpastesh</b> (Discord) · oryginalne creditsy: <b>The412Banner</b> · publikacja: Geedek</p>
+    </header>
+
+    <div class="cycle-nav">
+      <a class="cy" href="turbo-865-01-root.html">#1 Root</a>
+      <span class="cy on">#2 Overclock</span>
+      <span class="cy soon">#3 Sterowniki GPU — wkrótce</span>
+    </div>
+
+    <section class="step" id="s01">
+      <div class="step-head"><span class="step-no">01</span><h2>Wstęp i disclaimer</h2></div>
+      <p>Witam szanowne grono — czas przejść do kolejnego etapu wyciskania soków z naszych Retroidów. Dziś na tapecie ląduje <b>#overclock</b>.</p>
+      <div class="note warn"><b>Disclaimer:</b> post w celach czysto edukacyjnych — jak zepsujesz, to nie moja wina. Chyba nie muszę wspominać, że <b>błędy = droga cegła</b>?</div>
+      <p>Tu nie ma za bardzo nad czym się rozpisywać — overclock jest pojęciem doskonale znanym w półświatku gamerów.</p>
+    </section>
+
+    <section class="step" id="s02">
+      <div class="step-head"><span class="step-no">02</span><h2>Dla kogo — tylko Retroid i tylko Snapdragon 865</h2></div>
+      <div class="note warn"><b>TYLKO:</b> urządzenia z grupy <b>Retroid</b> z procesorem <b>Snapdragon 865</b> — <b>Retroid Pocket 5</b>, <b>Flip 2</b> (nie Dimensity!), <b>RP Mini (v2)</b>.</div>
+      <p>Jeżeli komuś przyszłoby do głowy robić to na przykład na <b>Mangmi</b> — nie ręczę za efekt. Zapewne się da, ale trzeba <b>na piechotę z Konabees</b> (poradnik na Git również dostępny).</p>
+    </section>
+
+    <section class="step" id="s03">
+      <div class="step-head"><span class="step-no">03</span><h2>Czy warto? Plusy i wady</h2></div>
+      <p><b>Moim zdaniem warto.</b> Prosty przykład: cały katalog gier ze Switcha działa w pełnej klatce i stabilnie. BOTW czy inne tytuły, które z założenia dobrze się emulują, będą stabilne. Tylko tyle i aż tyle.</p>
+      <h3>Wady?</h3>
+      <ul>
+        <li><b>Termika:</b> pod względem termicznym nie ma żadnych zmian — konsola ma zasadniczo te same temperatury co przed OC</li>
+        <li><b>Bateria:</b> zużycie nieznacznie większe, ale ledwo zauważalne (pojęcie względne — zależy, w co i jak gramy)</li>
+      </ul>
+      <p>Można podkręcić jeszcze więcej, ale to zupełnie niepotrzebne — traci się stabilność, baterię, termikę itd.</p>
+    </section>
+
+    <section class="step" id="s04">
+      <div class="step-head"><span class="step-no">04</span><h2>Co daje overclock — tabela cpufreq</h2></div>
+      <p>Tabela cpufreq została przygotowana tak, że <b>tryb performance przy OC jest równy high performance bez OC</b>. Czyli ustawiając moc konsoli na <b>performance z OC</b>, mamy generalnie podobne cpufreq co bez OC. Po przestawieniu na <b>high performance</b> mamy skromny przyrost — jedyne <b>35%</b>, zaledwie 1/3 mocy konsoli.</p>
+      <figure class="shot" style="max-width:430px">
+        <div class="bar"><i></i><i></i><i></i><span>865-oc-cpufreq</span></div>
+        <img src="../img/865-oc-cpufreq.jpg" alt="Tabela taktowań GPU: standardowo 670 MHz, po overclocku 905 MHz — zrzut z serwera The412Banner" loading="lazy">
+        <figcaption>Taktowania GPU — standard (670 MHz) kontra overclock (905 MHz). Źródło: The412Banner (GMSR).</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="s05">
+      <div class="step-head"><span class="step-no">05</span><h2>Krok po kroku</h2></div>
+
+      <h3>1. Root</h3>
+      <p>Bez tego nie da rady. Kto nie ma — zapraszam do poprzedniego poradnika: <a href="turbo-865-01-root.html"><b>Turbo 865 #1 — Root</b></a>.</p>
+
+      <h3>2. Pobierz paczkę</h3>
+      <p>Pobieramy kompletną paczkę (sekcja <b>Overclock Packs</b>) odpowiadającą naszemu urządzeniu oraz wersji firmware z GitHuba The412Banner:</p>
+      <p><a href="https://github.com/The412Banner/Banners-No-PC-Retroid-Overclock/releases#release-MANUAL-OVERCLOCK" target="_blank" rel="noopener">github.com/The412Banner/Banners-No-PC-Retroid-Overclock/releases → Overclock Packs</a></p>
+      <p>Rozpakowujemy na konsolę.</p>
+
+      <h3>3. Co jest w paczce</h3>
+      <p>W paczce są 2 katalogi: <code>root</code> oraz <code>overclock</code>. Jeżeli ktoś nie robił jeszcze roota, to są tam wszystkie narzędzia niezbędne do tej procedury. Nas interesuje jedynie aplikacja <b>Franco Kernel Manager</b> — instalujemy i przyznajemy uprawnienia root, jeśli jeszcze wcześniej tego nie robiliśmy.</p>
+
+      <h3>4. FKM → Flasher</h3>
+      <p>Otwieramy FKM i z menu w dolnym prawym rogu wybieramy <b>Flasher</b>.</p>
+
+      <h3>5. Manual Flasher</h3>
+      <p>Naciskamy wielki zielony guzik na dole — <b>Manual Flasher</b> — i wskazujemy plik <code>.img</code> z obrazem cpufreq z folderu, który rozpakowaliśmy na konsoli. Powinien być w folderze <code>overclock files/overclock images</code>; nazywa się np. <code>Banners-flip-2-905OC-forFW130.img</code> i odpowiada urządzeniu oraz wersji firmware.</p>
+
+      <h3>6. Flash i restart</h3>
+      <p>FKM zainstaluje obraz oraz uruchomi ponownie konsolę.</p>
+
+      <h3>7. Weryfikacja — 905 MHz</h3>
+      <p>Gotowe. Możemy jeszcze raz otworzyć FKM i przestawić konsolę na <b>max performance</b>. W zakładce <b>GPU</b> FKM pokaże w miejscu <i>Max cpu freq</i> wartość <b>905 MHz</b>.</p>
+      <ul>
+        <li>Jeżeli jest niższa — przełącz moc na <b>standard</b> i znów na <b>max performance</b>.</li>
+        <li>Jeżeli nadal jest tylko <b>670 MHz</b> — proces się nie powiódł; powtórz wszystkie kroki powyżej.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="s06">
+      <div class="step-head"><span class="step-no">06</span><h2>Jak usunąć overclock?</h2></div>
+      <p>Należy <b>odrootować</b> urządzenie. Usunięcie roota powoduje usunięcie wszystkich layers z kernela, a co za tym idzie — również OC.</p>
+      <p>Np. sprzedajemy konsolę i chcemy przywrócić ją do stanu sprzed modyfikacji: usuwamy root oraz związane z nim aplikacje i konsola jest jak z fabryki, bez śladu modyfikacji.</p>
+    </section>
+
+    <section class="step" id="s07">
+      <div class="step-head"><span class="step-no">07</span><h2>UWAGA: Magisk v30 i firmware .189</h2></div>
+      <div class="note warn">Było kilka informacji na serwerze Discord Retroid, że <b>overclock na Retroid Pocket 5 na firmware .189 oraz Magisk w wersji v30</b> może powodować problemy z dotykiem na ekranie. Zaleca się pozostawienie <b>Magisk v29</b> (domyślnie instalowana przez O2P Tweaks). Ja osobiście miałem fw .189 i Magisk v29 — i nie miałem żadnych problemów z dotykiem, ale warto o tym wiedzieć.</div>
+    </section>
+
+    <section class="step" id="s08">
+      <div class="step-head"><span class="step-no">08</span><h2>Autorzy i podziękowania</h2></div>
+      <p><b>Autor instrukcji:</b> <b>dooshpastesh</b> (Discord) — cała praca: metoda overclocku, kroki, weryfikacja i uwagi z tej strony są jego autorstwa.</p>
+      <p><b>Oryginalne creditsy: The412Banner</b> — obrazy cpufreq, pakiety overclock i narzędzia z repozytorium <a href="https://github.com/The412Banner/Banners-No-PC-Retroid-Overclock/releases" target="_blank" rel="noopener">Banners-No-PC-Retroid-Overclock</a> są jego pracą. Bez jego roboty nie byłoby tego poradnika.</p>
+      <p class="adm-note" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim)">Publikacja: Geedek — wklejenie gotowego poradnika na stronę.</p>
+      <div class="note">Następny odcinek cyklu: <b>Turbo 865 #3 — Sterowniki GPU</b> (wkrótce).</div>
+    </section>
+
+    <section class="comments" id="komentarze">
+      <h2 class="comments-title">Komentarze</h2>
+      <div id="comments-mount"></div>
+      <p class="comments-hint" id="comments-fallback">Komentarze nie są jeszcze podpięte — instrukcja w <code>README.md</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek — Turbo 865 #2: Overclock
+</footer>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/comments.js"></script>
+</body>
+</html>
