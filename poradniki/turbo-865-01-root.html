@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo 865 #1 — Root | Retroid Pocket 5, Flip 2 i inne z Snapdragon 865 | Konsolowy powrót</title>
+<meta name="description" content="Root na konsolach z Snapdragon 865 bez komputera — O2P Tweaks: EZ Root, Magisk, backup partycji boot. Jak usunąć root i co zrobić, gdy zawiodą wszystkie sposoby.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html">Konsolowy <span>powrót</span></a>
+    <div class="badge">Geedek</div>
+    <div class="top-spacer"></div>
+    <div class="pill">Turbo 865 · #1 Root</div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="pubbar">
+  <div class="navlinks">
+    <a href="../index.html">Start</a>
+    <a href="../index.html#posts-grid" data-type="poradnik">Poradniki</a>
+    <a href="../index.html#posts-grid" data-type="test">Testy</a>
+    <a href="../index.html#posts-grid" data-type="news">Newsy</a>
+    <a href="../o-mnie.html">O mnie</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Spis treści</h4>
+    <a href="#s01"><b>01</b> Wstęp i disclaimer</a>
+    <a href="#s02"><b>02</b> Co to root i po co</a>
+    <a href="#s03"><b>03</b> Root a aktualizacje</a>
+    <a href="#s04"><b>04</b> Metoda: O2P Tweaks</a>
+    <a href="#s05"><b>05</b> Jak usunąć root</a>
+    <a href="#s06"><b>06</b> Uwagi i rady</a>
+    <a href="#s07"><b>07</b> Kącik dla desperatów</a>
+    <a href="#s08"><b>08</b> Uwaga o tweaks</a>
+  </nav>
+
+  <main>
+    <a class="backlink" href="../index.html">← wróć do strony głównej</a>
+
+    <header class="arthead">
+      <div class="kicker">poradnik · Turbo 865 #1</div>
+      <h1>Turbo 865 #1 — Root</h1>
+      <p class="lead">Retroid Pocket 5, Flip 2 i inne konsole z Snapdragonem 865. Pierwsza część cyklu: przejmujemy kontrolę nad systemem bez komputera — jedna aplikacja, kilka kliknięć, proces w pełni odwracalny.</p>
+    </header>
+
+    <div class="cycle-nav">
+      <span class="cy on">#1 Root</span>
+      <span class="cy soon">#2 Overclock — wkrótce</span>
+      <span class="cy soon">#3 Sterowniki GPU — wkrótce</span>
+    </div>
+
+    <section class="step" id="s01">
+      <div class="step-head"><span class="step-no">01</span><h2>Wstęp i disclaimer</h2></div>
+      <p>Witam wszystkich bardzo serdecznie — zaczynamy serię poradników dotyczących zaawansowanej modyfikacji naszych zabawek. Na początek leci <b>#root</b>.</p>
+      <div class="note warn"><b>Disclaimer:</b> root, jak i jakiekolwiek późniejsze modyfikacje, powodują, że <b>gwarancja urządzenia nie jest respektowana</b>, a ponadto dostęp do i modyfikacja plików systemowych może uszkodzić system, a nawet urządzenie. Wszelkie zmiany przekazane w tym poradniku są czysto teoretyczne i służą celom edukacyjnym.</div>
+    </section>
+
+    <section class="step" id="s02">
+      <div class="step-head"><span class="step-no">02</span><h2>Co to root i do czego jest mi potrzebny?</h2></div>
+      <p>Root to inaczej <b>dostęp do konta administratora</b>. Nasze urządzenia — pomimo tego, że w 100% kupione za nasze pieniądze — są nasze tylko w 50%. Odblokowanie konta administratora pozwala przejąć <b>pełną kontrolę</b> nad urządzeniem.</p>
+      <p>„No dobra, ale przecież do tej pory używałem i było ok — więc po co?" Kiedyś Steve Jobs powiedział, że jeszcze nawet nie wiecie, że tego chcecie, a moim zadaniem jest wam to pokazać (luźna interpretacja).</p>
+      <p>Root pozwala na rozszerzony dostęp do wielu płaszczyzn urządzenia: do partycji, kernela, katalogów systemowych i wielu innych rzeczy. Dzięki temu możemy rozbudować i tak już ciekawe możliwości naszych konsol. Przykłady z własnego podwórka:</p>
+      <ul>
+        <li><b>Dostęp do <code>/android/data</code></b> — kopia lub synchronizacja save'ów w emulatorach, które nie dają dostępu do katalogu systemowego (np. NetherSX2)</li>
+        <li><b>Moduły Magisk</b> — nakładki systemowe, które nie ingerują w rzeczywisty system, a zmieniają jego zachowanie</li>
+        <li><b>Podmiana systemowego sterownika graficznego</b> — dla emulatorów, które nie korzystają z Turnipa</li>
+        <li><b>Overclock</b></li>
+        <li><b>YouTube ReVanced</b></li>
+        <li><b>Globalny adblock</b></li>
+        <li>…oraz wiele innych — co tylko wyobraźnia i możliwości sprzętu ogarną</li>
+      </ul>
+    </section>
+
+    <section class="step" id="s03">
+      <div class="step-head"><span class="step-no">03</span><h2>Root a aktualizacje systemu</h2></div>
+      <p>Proces rootowania nie jest skomplikowany, jest <b>odwracalny</b>, a co za tym idzie — w każdej chwili odzyskujemy gwarancję.</p>
+      <div class="note"><b>Ważne:</b> po zrootowaniu <b>nie można zaktualizować systemu</b> — proces się nie powiedzie. Żeby to zrobić, najpierw usuń root, potem zaktualizuj system, a następnie możesz powtórzyć rootowanie. I tak w nieskończoność.</div>
+    </section>
+
+    <section class="step" id="s04">
+      <div class="step-head"><span class="step-no">04</span><h2>Metoda: O2P Tweaks</h2></div>
+      <p>Metoda, którą przedstawiam, wykonana jest przy pomocy <b>jednej aplikacji — O2P Tweaks</b> — i może być zastosowana generalnie na każdym urządzeniu z rodziny <b>Moorechip</b>: Odin 3, Portal, Thor, RP5, RP6, RP Mini, Flip 2 itd.</p>
+
+      <h3>1. Instalujemy aplikację</h3>
+      <p>Pobieramy ostatnią wersję na konsolę (na tę chwilę <b>0.3</b>) i instalujemy. Otwieramy aplikację. Na urządzeniach innych niż AYN pojawi się informacja, że może nie zadziałać — wtedy robimy wszystko na własną odpowiedzialność.</p>
+      <p><a href="https://github.com/FeralAI/o2ptweaks.app/releases" target="_blank" rel="noopener">github.com/FeralAI/o2ptweaks.app/releases</a></p>
+
+      <h3>2. EZ Root</h3>
+      <p>Oczom naszym ukazuje się ekran informacyjny urządzenia oraz przycisk menu w lewym górnym rogu. Po otwarciu tego menu interesuje nas podmenu <b>EZ Root</b> — tam się przenosimy. Tu również zostaniemy ostrzeżeni o potencjalnej możliwości uszkodzenia urządzenia.</p>
+
+      <h3>3. Wykonujemy wszystkie kroki po kolei</h3>
+      <p>Przyciskamy wszystkie kroki po kolei, zaczynając od góry i kończąc na etapie <b>FLASH PATCH</b> — to ostatni przycisk, który naciskamy. Urządzenie zainstaluje <b>Magisk</b> (do obsługi wywołań superuser itd.), zrobi <b>backup partycji boot</b> i wykona nadpisanie partycji boot. Konsola uruchomi się ponownie — tak samo po pierwszym wejściu w aplikację Magisk. Gotowe.</p>
+      <div class="note"><b>Jak potwierdzić, że root działa?</b> Wejdź w aplikację O2P — w prawym górnym rogu będzie <b>czerwony napis ROOT</b>. W innym wypadku proces się nie powiódł.</div>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>865-ez-root</span></div>
+        <img src="../img/865-ez-root.jpg" alt="O2P Tweaks — EZ Root: Firmware Version, Active Boot Slot, Magisk installed, Create backup, Prepare patch, Flash patch, Restore stock, Clear cache" loading="lazy">
+        <figcaption>O2P Tweaks — EZ Root. Widać wersję firmware (1.0.0.130), aktywny slot boot (<code>_a</code>) i kolejne przyciski — ostatni, który naciskamy, to <b>Flash patch</b>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="s05">
+      <div class="step-head"><span class="step-no">05</span><h2>Jak usunąć root?</h2></div>
+      <p>Wchodzimy do aplikacji O2P i naciskamy kolejny przycisk — <b>RESTORE STOCK</b>. Gotowe.</p>
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>865-ez-root</span></div>
+        <img src="../img/865-ez-root.jpg" alt="O2P Tweaks — przycisk Restore stock na zielono" loading="lazy">
+        <figcaption>Ten sam ekran — <b>Restore stock</b> (zielony przycisk) przywraca oryginalny stan partycji boot i usuwa root.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="s06">
+      <div class="step-head"><span class="step-no">06</span><h2>Kilka uwag i rad (post scriptum)</h2></div>
+      <ol>
+        <li><b>Pod żadnym względem nie usuwaj aplikacji O2P.</b> Najpierw usuń root, potem możesz odinstalować O2P i Magisk.</li>
+        <li>W katalogu <b>Downloads</b> w pamięci urządzenia O2P skopiuje 2 (lub 3) pliki: <code>boot_X.img</code> oraz <code>boot_patched_X.img</code> (czasem <code>init_boot_X.img</code>), gdzie X to <code>a</code> lub <code>b</code>. Te pliki są <b>arcyważne</b> — zachowaj ich kopię, najlepiej poza konsolą. Dzięki nim (i ich obecności w katalogu Downloads) możemy usunąć root.</li>
+        <li>Jeżeli chcesz użyć roota — np. przydzielając uprawnienia aplikacji — ona w odpowiednim momencie wyrzuci okienko z zapytaniem o dostęp do konta superuser. <b>Okienko jest otwarte tylko 10 sekund</b>, więc trzeba szybko podjąć decyzję. Gdybyś nie zdążył, uprawnienia przydzielisz później ręcznie w Magisku, w zakładce <b>superuser</b>.</li>
+        <li>Nie aktualizuj systemu i nie usuwaj aplikacji Magisk ani O2P — to może prowadzić do komplikacji, które utrudnią lub uniemożliwią (łatwe) odinstalowanie roota.</li>
+        <li>Jeżeli zamierzasz bawić się w moduły Magisk — polecam w pierwszej kolejności zainstalować moduł <b>YABP</b> (Yet Another Bootloop Protector). Jeżeli jakikolwiek moduł Magisk jest wadliwy i konsola wpadnie w bootloop, to po <b>trzech loopach</b> YABP wyłączy wszystkie moduły i uratuje konsolę.<br><a href="https://github.com/rhythmcache/YetAnotherBootloopProtector/releases" target="_blank" rel="noopener">github.com/rhythmcache/YetAnotherBootloopProtector/releases</a></li>
+      </ol>
+    </section>
+
+    <section class="step" id="s07">
+      <div class="step-head"><span class="step-no">07</span><h2>Kącik dla desperatów</h2></div>
+      <p>Masz roota i nie wiesz skąd? Skasowałeś boot backup? Usunąłeś O2P? <b>Fear not!</b> Krótki poradnik dla osób w kryzysie.</p>
+
+      <ol>
+        <li>Pobieramy z archiwum The412Banner <b>obraz boot</b> na konsolę (stock boot backup images) i rozpakowujemy. Pobrany plik musi odpowiadać <b>naszemu urządzeniu i wersji firmware</b>. Ostatnia sekcja na dole strony:<br>
+          <a href="https://github.com/The412Banner/Banners-No-PC-Retroid-Overclock/releases" target="_blank" rel="noopener">github.com/The412Banner/Banners-No-PC-Retroid-Overclock/releases</a></li>
+        <li>Pobieramy ze Sklepu Play aplikację <b>Franco Kernel Manager</b> (lub z GitHuba The412Banner z powyższego linku — każdy obraz do overclocku ma ją w zestawie).</li>
+        <li>Instalujemy FKM i po otwarciu <b>natychmiast przyznajemy uprawnienia root</b>. Jeśli nie masz aplikacji Magisk, zainstaluj ją najpierw — to ona wyświetla monit o prawo administratora.</li>
+        <li>Otwieramy O2P Tweaks i odczytujemy, który slot boot jest aktywny, np. <code>Active Boot Slot: _a</code>.</li>
+        <li>Otwieramy FKM → menu w prawym dolnym ekranie → zakładka <b>flasher</b>. (Gdyby FKM nie wyświetlał żadnych informacji ani menu, to znaczy, że nie udało się przyznać mu uprawnień root — wracamy do pkt 3 w sekcji uwag.)</li>
+        <li>Wybieramy na dole wielki zielony przycisk <b>MANUAL FLASHER</b> i wskazujemy odpowiedni plik boot, który pobraliśmy na konsolę — odpowiadający aktywnemu slotowi.</li>
+        <li>FKM zainstaluje oryginalny obraz boot i uruchomi ponownie konsolę. To koniec — można odinstalować wszelkie niepotrzebne narzędzia. Jesteśmy ocaleni.</li>
+      </ol>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>865-fkm-flasher</span></div>
+        <img src="../img/865-fkm-flasher.jpg" alt="Franco Kernel Manager — zakładka flasher: Custom kernel configs, Flasher options, zielony przycisk MANUAL FLASHER" loading="lazy">
+        <figcaption>Franco Kernel Manager — sekcja <b>flasher</b>: na dole zielony przycisk <b>Manual Flasher</b>, a wyżej folder z backupami partycji.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>865-fkm-flasher</span></div>
+        <img src="../img/865-fkm-flasher.jpg" alt="Przycisk MANUAL FLASHER w Franco Kernel Manager" loading="lazy">
+        <figcaption>Ten sam ekran w zbliżeniu na istotę sprawy: <b>Manual Flasher</b> → wskazujesz plik <code>boot_X.img</code> dla aktywnego slotu.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step" id="s08">
+      <div class="step-head"><span class="step-no">08</span><h2>Uwaga o sekcji „tweaks"</h2></div>
+      <p>O2P Tweaks to potężne narzędzie. Sekcja <b>tweaks</b> ma fajne dodatki, ale sporo z nich przeznaczone jest dla urządzeń <b>AYN</b> — więc na urządzeniach <b>Retroid</b> mogą nie działać poprawnie (np. korekcja obrazu) lub wcale się nie wyświetlać (np. <i>charging separation</i>).</p>
+      <div class="note">Następny odcinek cyklu: <b>Turbo 865 #2 — Overclock</b> (wkrótce).</div>
+    </section>
+
+    <section class="comments" id="komentarze">
+      <h2 class="comments-title">Komentarze</h2>
+      <div id="comments-mount"></div>
+      <p class="comments-hint" id="comments-fallback">Komentarze nie są jeszcze podpięte — instrukcja w <code>README.md</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  Konsolowy powrót · Geedek — Turbo 865 #1: Root
+</footer>
+
+<script src="../assets/app.js"></script>
+<script src="../assets/comments.js"></script>
+</body>
+</html>
