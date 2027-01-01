@@ -1,6 +1,15 @@
 /* Kopia posts.json do lokalnego podglądu (file://) — generowana automatycznie */
 window.KP_POSTS = [
   {
+    "type": "poradnik",
+    "title": "Turbo 865 #1 — Root (Retroid Pocket 5, Flip 2 i inne z Snapdragon 865)",
+    "excerpt": "Root na konsolach z SD865 bez komputera: O2P Tweaks → EZ Root → Magisk. Plus jak usunąć root i „kącik dla desperatów”.",
+    "date": "01.01.2027",
+    "read": "7 min",
+    "url": "poradniki/turbo-865-01-root.html",
+    "image": "img/865-ez-root.jpg"
+  },
+  {
     "type": "news",
     "title": "360 Bones — Xbox 360 na Retroid Pocket 6 w praktyce",
     "excerpt": "Nowy emulator Xboxa 360: Forza Horizon 60 fps, Skate 3 60 fps, GTA IV z frame generation, CoD Black Ops 20 fps. Test 12 gier na Retroid Pocket 6.",
